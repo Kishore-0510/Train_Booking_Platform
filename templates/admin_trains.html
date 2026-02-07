@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Admin · Trains · Train Booking{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <h1 class="h1">Admin: Manage trains</h1>
+      <p class="muted">Add, edit, or delete trains. Deletion is blocked if bookings exist for a train.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="h2">Add new train</h2>
+    <form class="form form-grid" method="post" action="{{ url_for('admin_trains_add') }}">
+      <label class="field">
+        <span>Name</span>
+        <input name="name" required placeholder="e.g. Sunrise Express" />
+      </label>
+      <label class="field">
+        <span>From</span>
+        <input name="from_city" required placeholder="e.g. Delhi" />
+      </label>
+      <label class="field">
+        <span>To</span>
+        <input name="to_city" required placeholder="e.g. Jaipur" />
+      </label>
+      <label class="field">
+        <span>Depart (HH:MM)</span>
+        <input name="depart_time" required placeholder="06:30" />
+      </label>
+      <label class="field">
+        <span>Arrive (HH:MM)</span>
+        <input name="arrive_time" required placeholder="10:45" />
+      </label>
+      <label class="field">
+        <span>Fare (₹)</span>
+        <input name="fare" type="number" min="1" required placeholder="450" />
+      </label>
+      <label class="field">
+        <span>Seats available</span>
+        <input name="seats_available" type="number" min="0" required placeholder="120" />
+      </label>
+      <div class="field field-actions">
+        <span>&nbsp;</span>
+        <button class="btn" type="submit">Add train</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="h2">Existing trains</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Train</th>
+            <th>Route</th>
+            <th>Time</th>
+            <th>Fare</th>
+            <th>Seats</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in trains %}
+            <tr>
+              <td>
+                <div class="strong">{{ t.name }}</div>
+                <div class="muted small">{{ t.train_id }}</div>
+              </td>
+              <td>{{ t.from_city }} → {{ t.to_city }}</td>
+              <td>{{ t.depart_time }} → {{ t.arrive_time }}</td>
+              <td>₹ {{ t.fare }}</td>
+              <td>{{ t.seats_available }}</td>
+              <td class="right">
+                <details class="inline-details">
+                  <summary class="btn btn-small btn-ghost">Edit</summary>
+                  <div class="popover">
+                    <form class="form" method="post" action="{{ url_for('admin_trains_edit', train_id=t.train_id) }}">
+                      <div class="form-grid">
+                        <label class="field">
+                          <span>Name</span>
+                          <input name="name" required value="{{ t.name }}" />
+                        </label>
+                        <label class="field">
+                          <span>From</span>
+                          <input name="from_city" required value="{{ t.from_city }}" />
+                        </label>
+                        <label class="field">
+                          <span>To</span>
+                          <input name="to_city" required value="{{ t.to_city }}" />
+                        </label>
+                        <label class="field">
+                          <span>Depart</span>
+                          <input name="depart_time" required value="{{ t.depart_time }}" />
+                        </label>
+                        <label class="field">
+                          <span>Arrive</span>
+                          <input name="arrive_time" required value="{{ t.arrive_time }}" />
+                        </label>
+                        <label class="field">
+                          <span>Fare</span>
+                          <input name="fare" type="number" min="1" required value="{{ t.fare }}" />
+                        </label>
+                        <label class="field">
+                          <span>Seats</span>
+                          <input name="seats_available" type="number" min="0" required value="{{ t.seats_available }}" />
+                        </label>
+                        <div class="field field-actions">
+                          <span>&nbsp;</span>
+                          <button class="btn btn-small" type="submit">Save</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+
+                <form class="inline" method="post" action="{{ url_for('admin_trains_delete', train_id=t.train_id) }}">
+                  <button class="btn btn-small btn-danger" type="submit" data-confirm="Delete this train?">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="muted">No trains available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

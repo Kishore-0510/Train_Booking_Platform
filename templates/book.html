@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Book Ticket · Train Booking{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <h1 class="h1">Book ticket</h1>
+      <p class="muted">Confirm details and choose travel date + passengers.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="{{ url_for('trains') }}">Back to trains</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="grid-2">
+      <div>
+        <div class="strong">{{ train.name }}</div>
+        <div class="muted small">{{ train.train_id }}</div>
+        <div class="divider"></div>
+        <div class="kv">
+          <div class="kv-row">
+            <div class="kv-k">Route</div>
+            <div class="kv-v">{{ train.from_city }} → {{ train.to_city }}</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-k">Time</div>
+            <div class="kv-v">{{ train.depart_time }} → {{ train.arrive_time }}</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-k">Fare per seat</div>
+            <div class="kv-v">₹ {{ train.fare }}</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-k">Seats available</div>
+            <div class="kv-v">{{ train.seats_available }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <form class="form" method="post" action="{{ url_for('book_post', train_id=train.train_id) }}">
+          <label class="field">
+            <span>Travel date</span>
+            <input name="travel_date" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Passengers</span>
+            <input name="passengers" type="number" min="1" max="{{ train.seats_available }}" value="1" required />
+            <span class="hint">Total fare will be calculated after booking.</span>
+          </label>
+
+          <button class="btn" type="submit">Confirm booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

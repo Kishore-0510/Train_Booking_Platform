@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🚆 Train Booking System</h1>
+<p>Search and Book Trains</p>
+
+{% for id, train in trains.items() %}
+<div class="card">
+    <h2>{{ train.name }}</h2>
+    <p>{{ train.from }} → {{ train.to }}</p>
+    <p>Seats Available: {{ train.seats }}</p>
+
+    <a href="/book/{{ id }}">
+        <button>Book Ticket</button>
+    </a>
+</div>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Login · Train Booking{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">Login</h1>
+    <!-- <p class="muted">
+      Demo accounts:
+      <span class="code">admin / admin123</span> (admin),
+      <span class="code">user / user123</span> (user)
+    </p> -->
+
+    <form class="form" method="post" action="{{ url_for('login_post') }}">
+      <input type="hidden" name="next" value="{{ next }}" />
+
+      <label class="field">
+        <span>Username</span>
+        <input name="username" type="text" autocomplete="username" required />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" required />
+      </label>
+
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+{% endblock %}

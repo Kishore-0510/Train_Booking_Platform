@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Trains · Train Booking{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <h1 class="h1">Available trains</h1>
+      <p class="muted">Use the search to quickly filter trains. Click “Book” to reserve seats.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <form class="form form-row" method="get" action="{{ url_for('trains') }}">
+      <label class="field">
+        <span>Search</span>
+        <input id="trainFilter" name="q" value="{{ q }}" placeholder="Train name / ID / city" />
+      </label>
+      <label class="field">
+        <span>From</span>
+        <input name="from" value="{{ from_city }}" placeholder="e.g. Delhi" />
+      </label>
+      <label class="field">
+        <span>To</span>
+        <input name="to" value="{{ to_city }}" placeholder="e.g. Jaipur" />
+      </label>
+      <div class="field field-actions">
+        <span>&nbsp;</span>
+        <button class="btn" type="submit">Search</button>
+        <a class="btn btn-ghost" href="{{ url_for('trains') }}">Reset</a>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table class="table" data-filter-input="#trainFilter">
+        <thead>
+          <tr>
+            <th>Train</th>
+            <th>Route</th>
+            <th>Time</th>
+            <th>Fare</th>
+            <th>Seats</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in trains %}
+            <tr>
+              <td>
+                <div class="strong">{{ t.name }}</div>
+                <div class="muted small">{{ t.train_id }}</div>
+              </td>
+              <td>{{ t.from_city }} → {{ t.to_city }}</td>
+              <td>{{ t.depart_time }} → {{ t.arrive_time }}</td>
+              <td>₹ {{ t.fare }}</td>
+              <td>
+                {% if t.seats_available > 0 %}
+                  <span class="pill pill-ok">{{ t.seats_available }} available</span>
+                {% else %}
+                  <span class="pill pill-bad">Sold out</span>
+                {% endif %}
+              </td>
+              <td class="right">
+                {% if t.seats_available > 0 %}
+                  <a class="btn btn-small" href="{{ url_for('book', train_id=t.train_id) }}">Book</a>
+                {% else %}
+                  <span class="muted small">Unavailable</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="muted">No trains found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

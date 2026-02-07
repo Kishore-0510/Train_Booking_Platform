@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Helpline · Train Booking{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+  <div>
+    <h1 class="h1">Helpline & Support</h1>
+    <p class="muted">Need help with booking? We are here to assist you.</p>
+  </div>
+</div>
+
+<div class="grid-2">
+
+  <!-- CONTACT CARD -->
+  <div class="card">
+    <h3>📞 Contact Support</h3>
+
+    <p><strong>Phone:</strong> 1800-000-TRAIN</p>
+    <p><strong>Email:</strong> support@trainbooking.local</p>
+    <p><strong>Availability:</strong> 24 × 7 (Demo)</p>
+
+    <p class="muted small">
+      For project demonstration purposes only.
+    </p>
+  </div>
+
+  <!-- QUICK HELP CARD -->
+  <div class="card">
+    <h3>⚡ Quick Help</h3>
+
+    <ul style="padding-left:18px; color:#0f172a">
+      <li>Search trains from the <strong>Trains</strong> page</li>
+      <li>Click <strong>Book</strong> to reserve a seat</li>
+      <li>View bookings under <strong>My bookings</strong></li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- FAQ SECTION -->
+<div class="card" style="margin-top:20px">
+  <h3>❓ Frequently Asked Questions</h3>
+
+  <details class="faq">
+    <summary>Why did my booking disappear?</summary>
+    <p class="muted">
+      This project uses in-memory storage for demo purposes.
+      Restarting the server resets bookings.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I book a ticket?</summary>
+    <p class="muted">
+      Go to the Trains page and click the Book button for any available train.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>I’m an admin — how do I manage trains?</summary>
+    <p class="muted">
+      Admin users can add or manage trains from the admin dashboard (demo scope).
+    </p>
+  </details>
+</div>
+
+{% endblock %}

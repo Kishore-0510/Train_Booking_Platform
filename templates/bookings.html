@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}My bookings · Train Booking{% endblock %}
+
+{% block content %}
+  <section class="page-head">
+    <div>
+      <h1 class="h1">My bookings</h1>
+      <p class="muted">Your recent bookings are shown here.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('trains') }}">Book another ticket</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Booking</th>
+            <th>Train</th>
+            <th>Date</th>
+            <th>Passengers</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            {% set b = r.booking %}
+            {% set t = r.train %}
+            <tr>
+              <td>
+                <div class="strong">{{ b.booking_id }}</div>
+                <div class="muted small">{{ b.created_at }}</div>
+              </td>
+              <td>
+                {% if t %}
+                  <div class="strong">{{ t.name }}</div>
+                  <div class="muted small">{{ t.from_city }} → {{ t.to_city }} · {{ t.train_id }}</div>
+                {% else %}
+                  <div class="muted">Train not found (may have been deleted)</div>
+                {% endif %}
+              </td>
+              <td>{{ b.travel_date }}</td>
+              <td>{{ b.passengers }}</td>
+              <td>
+                {% if r.total_fare is not none %}
+                  ₹ {{ r.total_fare }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="5" class="muted">No bookings yet. Go to Trains to book a ticket.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

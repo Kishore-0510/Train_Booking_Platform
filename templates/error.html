@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · Train Booking{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">{{ title }}</h1>
+    <p class="muted">{{ message }}</p>
+    <div class="actions">
+      {% if current_user %}
+        <a class="btn" href="{{ url_for('home') }}">Go home</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

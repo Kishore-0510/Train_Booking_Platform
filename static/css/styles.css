@@ -1,0 +1,243 @@
+/* ================= CLEAN TRAIN BOOKING THEME ================= */
+
+:root{
+  --bg:#0b1d3a;
+  --card:#ffffff;
+  --text:#ffffff;
+  --dark:#0f172a;
+  --muted:#6c757d;
+  --primary:#0d6efd;
+  --success:#198754;
+  --border:#dee2e6;
+  --shadow:0 4px 10px rgba(0,0,0,.12);
+  --radius:12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  background: linear-gradient(135deg, #0b1d3a, #0f3c6e);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+a{color:var(--primary); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ================= HEADER ================= */
+.site-header{
+  position:sticky;
+  top:0;
+  background:#0b1220;
+  border-bottom:1px solid #1f2a44;
+  z-index:10;
+}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:16px;
+}
+
+.header-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.brand{
+  font-size:20px;
+  font-weight:bold;
+  color:#ffffff;
+}
+
+.nav{
+  display:flex;
+  gap:16px;
+}
+
+.nav a{
+  color:#ffffff;
+  opacity:0.9;
+}
+
+.nav a:hover{opacity:1}
+
+.user-area{display:flex; gap:10px; align-items:center}
+
+.user-pill{
+  background:#1f2a44;
+  padding:6px 12px;
+  border-radius:20px;
+}
+
+/* ================= PAGE HEAD ================= */
+.page-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:20px 0;
+}
+
+.h1{font-size:26px; margin:0}
+.muted{color:#cbd5e1}
+
+/* ================= SEARCH FORM ================= */
+.form{
+  display:grid;
+  gap:12px;
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr auto;
+  gap:12px;
+}
+
+@media(max-width:850px){
+  .form-row{grid-template-columns:1fr}
+}
+
+.field input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+/* ================= TABLE ================= */
+.table-wrap{
+  margin-top:16px;
+  background:var(--card);
+  border-radius:var(--radius);
+  overflow:auto;
+  box-shadow:var(--shadow);
+}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:780px;
+  background:white;
+}
+
+.table thead th{
+  background:#f1f5f9;
+  color:#334155;
+  font-size:13px;
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid var(--border);
+}
+
+.table td{
+  padding:14px 12px;
+  border-bottom:1px solid var(--border);
+  color:#0f172a;
+}
+
+.table tr:last-child td{border-bottom:none}
+
+/* ================= BADGES ================= */
+.pill{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  background:#e9f7ef;
+  color:#0f5132;
+  border:1px solid #badbcc;
+}
+
+/* ================= BUTTONS ================= */
+.btn{
+  padding:8px 16px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:white;
+}
+
+.btn-primary:hover{
+  background:#084298;
+}
+
+.btn-danger{
+  background:#dc3545;
+  color:white;
+}
+
+/* ================= CARDS (fallback) ================= */
+.card{
+  background:white;
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+
+/* ================= FOOTER ================= */
+.site-footer{
+  margin-top:30px;
+  padding:16px;
+  text-align:center;
+  color:#cbd5e1;
+}
+.card{
+  background:white;
+  color:#0f172a;   /* ← ADD / CHANGE THIS LINE */
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+/* ================= HOME HERO ================= */
+
+.hero-home{
+  text-align:center;
+  margin-top:70px;
+  padding:20px;
+}
+
+.hero-home h1{
+  font-size:40px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.hero-sub{
+  max-width:700px;
+  margin:0 auto 30px auto;
+  font-size:18px;
+  color:#cbd5e1;
+}
+
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-bottom:40px;
+  flex-wrap:wrap;
+}
+
+.hero-features{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  font-size:18px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.feature{
+  background:rgba(255,255,255,0.08);
+  padding:14px 20px;
+  border-radius:14px;
+}
